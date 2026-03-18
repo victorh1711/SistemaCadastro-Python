@@ -1,5 +1,5 @@
 import function
-quests = []; 
+missionList = []; 
 
 def menu():
   while True:
@@ -7,28 +7,19 @@ def menu():
     print("2- Listar as missões")
     print("3- Simular lançamento")
     print("0- Sair do programa\n")  
-    e = input("digite sua escolha")
+    e = input("digite sua escolha: ")
 
     if e == "1":
-     function.cadastrarmissao(quests)
+     function.newMission(missionList)
     
     elif e == "2":
-     function.listQuests(quests)
+     function.listMissions(missionList)
 
     elif e == "3":
-     function.simulateLaunch(quests)
+     function.simulateLaunch(missionList)
 
-    elif e == "4":
+    elif e == "0":
      function.exitSystem()
      break
     
-    new = input("Gostaria de executar outra ação? [sim/nao]")
-    if new.lower() in ["sim", "s"]:
-     menu()
-
-    else:
-      function.exitSystem()
-      break 
-  
-menu()
-         
+menu()         

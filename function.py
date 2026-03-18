@@ -1,57 +1,75 @@
+import sys
 
-def cadastrarmissao(lista):
-    print("\n--- Cadastro de Missão ---")
-    nave = input("Nome da nave: ")
-    destino = input("Destino: ")
+def newMission(list):
+    print("CADASTRAR MISSÃO".center(50, "-"))
+
+    nave = input("Nome da nave: ").strip().capitalize().replace(" ", "-")
+    destino = input("Destino: ").strip().title()
     tripulantes = int(input("Nº de tripulantes: "))
-    combustivel = float(input("Combustível disponível (litros): "))
-    duracao = int(input("Duração da missão (dias): "))
+    combustivel = float(input("Combustível disponível [litros]: "))
+    duracao = int(input("Duração da missão [dias]: "))
     
-    missao = {
-        "nave": nave,
-        "destino": destino,
-        "tripulantes": tripulantes,                                 
-        "combustivel": combustivel,
-        "duracao": duracao
+    mission = {
+        "ship": nave,
+        "destination": destino,
+        "crew": tripulantes,                                 
+        "fuel": combustivel,
+        "duration": duracao
     }
-    lista.append(missao)
-    print("Missão cadastrada com sucesso!")
+    list.append(mission)
+    print("\nMissão cadastrada com sucesso!")
+    print("".center(50, "-"))
 
-def listarmissoes(lista):
-    print("\n--- Missões Cadastradas ---")
-    if len(lista) == 0:
+def listMissions(list):
+    print("MISSÕES CADASTRADAS".center(50, "-"))
+
+    if len(list) == 0:
         print("Nenhuma missão cadastrada.")
+        print("".center(50, "-"))
+
     else:
+        for i, mission in enumerate(list, start=1):
+            print(f"\n Missão {i}".upper())           
+            print(f"Nave: {mission["ship"]}")
+            print(f"Destino: {mission["destination"]}")
+            print(f"Tripulantes: {mission["crew"]}")
+            print(f"Combustível: {mission["fuel"]}L")
+            print(f"Duração: {mission["duration"]} dias")
+    print("")
+    print("".center(50, "-"))
 
-        for indice, missao in enumerate(lista):
-            print(f"\nMissão {indice+1}")           
-            print(f"Nave: {missao['nave']}")
-            print(f"Destino: {missao['destino']}")
-            print(f"Tripulantes: {missao['tripulantes']}")
-            print(f"Combustível: {missao['combustivel']} L")
-            print(f"Duração: {missao['duracao']} dias")
+def simulateLaunch(list):
+    print("SIMULAR LANÇAMENTO".center(50, "-"))
 
-def simularlancamento(lista):
-    print("\n--- Simulação de Lançamento ---")
-    if len(lista) == 0:
+    if len(list) == 0:
         print("Nenhuma missão cadastrada.")
         return
-    for indice, missao in enumerate(lista):
-        print(f"{indice+1} - {missao['nave']} (Destino: {missao['destino']})")
-    escolha = int(input("Escolha a missão: ")) -1
+    
+    for i, mission in enumerate(list, start=1):
+        print(f"Missão {i}: [ {mission["ship"]}, Destino: {mission["destination"]} ]")
+    c = int(input("\nEscolha a missão [número]: "))
  
-    if 0 <= escolha < len(lista):
-        missao = lista[escolha]
-        consumo = missao['tripulantes'] * 500
+    if c > 0 and c <=  len(list):
+        simulate = list[c - 1]
+        consumo = (mission["crew"] * 500) + ((mission["duration"] * mission["crew"]) * 100)
 
-        print(f"\nSimulando a missão da nave {missao['nave']}")
-        print(f"Combustível necessário: {consumo} L")
-        print(f"Disponível: {missao['combustivel']} L")
-        if missao['combustivel'] >= consumo:
-            print("Missão aprovada! Lançamento autorizado.")
+        print(f"\nSimulando a missão {simulate["ship"]}")
+        print(f"Combustível necessário: {consumo}L")
+        print(f"Combustível disponível: {simulate["fuel"]}L")
+    
+        if simulate["fuel"] >= consumo:
+            print(f"\nA missão {simulate["ship"]} está autorizada")
+            print("".center(50, "-"))
         else:
-            print("Combustível insuficiente.")
+            print("\nO combustível é insuficiente.")
+            print("".center(50, "-"))
     else:
-        print("Missão invalida")
+        print(f"\nMissão nº{c} não existe")
+        print("".center(50, "-"))
+
      
+def exitSystem():
+    print("Saindo do sistema...")
+    print(" ".center(50, "-"))
+    sys.exit(0)
         
